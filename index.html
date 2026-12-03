@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Schumacher | Agendamento Exclusivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" aria-label="Studio Schumacher">
+        <div class="ss-logo-slot" data-size="46"></div>
+        <div class="brand-text">
+          <span class="brand-title">STUDIO SCHUMACHER</span>
+          <span class="brand-sub">BARBEARIA &amp; ESTILO</span>
+        </div>
+      </a>
+
+      <nav class="nav-actions">
+        <a href="#servicos" class="nav-link">Serviços</a>
+        <a href="#agendar" class="btn-outline-gold">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-watermark ss-logo-slot" data-size="340" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="hero-emblem ss-logo-slot" data-size="96"></div>
+      <p class="eyebrow">TRADIÇÃO &amp; PRECISÃO</p>
+      <h1>Elegância atemporal em cada detalhe</h1>
+      <p class="hero-desc">
+        Reserve seu horário online em poucos segundos. Atendimento exclusivo com hora marcada, toalha quente e acabamento impecável.
+      </p>
+      <div class="hero-cta">
+        <a href="#agendar" class="btn-gold">Agendar Horário</a>
+        <a href="#servicos" class="btn-ghost">Ver Serviços</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo de Serviços -->
+  <section id="servicos" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">NOSSO MENU</span>
+        <h2>Serviços Exclusivos</h2>
+      </div>
+      <div id="services-grid" class="services-grid"></div>
+    </div>
+  </section>
+
+  <!-- Formulário de Agendamento -->
+  <section id="agendar" class="section section-alt">
+    <div class="container booking-wrapper">
+      <div class="section-header">
+        <div class="mini-emblem ss-logo-slot" data-size="52"></div>
+        <span class="eyebrow">RESERVA ONLINE</span>
+        <h2>Agende seu Horário</h2>
+      </div>
+
+      <form id="booking-form" class="booking-card" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service-select">1. Escolha o Serviço</label>
+            <select id="service-select" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="date-input">2. Escolha a Data</label>
+            <input type="date" id="date-input" required>
+            <small id="date-hint" class="hint-text">Atendimento de segunda a sábado.</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>3. Horários Disponíveis</label>
+          <div id="slots-grid" class="slots-grid"></div>
+          <input type="hidden" id="selected-time" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="client-name">4. Seu Nome Completo</label>
+            <input type="text" id="client-name" placeholder="Ex: Lucas Almeida" required>
+          </div>
+
+          <div class="form-group">
+            <label for="client-phone">5. Seu WhatsApp</label>
+            <input type="tel" id="client-phone" placeholder="(11) 99999-9999" maxlength="15" required>
+          </div>
+        </div>
+
+        <p id="form-error" class="error-msg" role="alert"></p>
+
+        <button type="submit" class="btn-gold btn-full">Confirmar Agendamento</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Painel Restrito do Barbeiro (Oculto por padrão) -->
+  <section id="admin-panel" class="section admin-section hidden">
+    <div class="container">
+      <div class="admin-header">
+        <div class="admin-title-group">
+          <div class="ss-logo-slot" data-size="44"></div>
+          <div>
+            <span class="eyebrow">ACESSO RESTRITO</span>
+            <h2>Agenda do Barbeiro</h2>
+          </div>
+        </div>
+        <button type="button" id="btn-logout-admin" class="btn-outline-gold">Sair do Painel</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Faturamento do Dia</span>
+          <strong id="stat-revenue" class="stat-value">R$ 0,00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Faturamento Mensal</span>
+          <strong id="stat-monthly-revenue" class="stat-value">R$ 0,00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Faturamento Anual</span>
+          <strong id="stat-annual-revenue" class="stat-value">R$ 0,00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Agendamentos na Data</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Faturamento Previsto</span>
+          <strong id="stat-forecast" class="stat-value">R$ 0,00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Horários Livres</span>
+          <strong id="stat-free" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <div class="admin-controls">
+        <div class="form-group">
+          <label for="admin-date-filter">Filtrar Data</label>
+          <input type="date" id="admin-date-filter">
+        </div>
+        <div class="quick-block">
+          <label for="block-slot-select">Bloquear Horário Manualmente</label>
+          <div class="quick-block-row">
+            <select id="block-slot-select"></select>
+            <button type="button" id="btn-block-slot" class="btn-gold">Bloquear</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-list" class="admin-list"></div>
+    </div>
+  </section>
+
+  <!-- Modal de PIN do Barbeiro -->
+  <div id="pin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-emblem ss-logo-slot" data-size="56"></div>
+      <h3>Área Restrita do Barbeiro</h3>
+      <p>Digite o PIN de acesso para gerenciar a agenda.</p>
+      <input type="password" id="pin-input" maxlength="6" placeholder="••••" inputmode="numeric">
+      <p id="pin-error" class="error-msg"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-pin" class="btn-ghost">Cancelar</button>
+        <button type="button" id="btn-confirm-pin" class="btn-gold">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Comprovante -->
+  <div id="receipt-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-emblem ss-logo-slot" data-size="56"></div>
+      <span class="eyebrow">RESERVA CONFIRMADA</span>
+      <h3>Comprovante Studio Schumacher</h3>
+      <div id="receipt-details" class="receipt-details"></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-close-receipt" class="btn-ghost">Fechar</button>
+        <a id="btn-whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold">
+          Enviar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="ss-logo-slot" data-size="38"></div>
+      <p>&copy; 2026 Studio Schumacher. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

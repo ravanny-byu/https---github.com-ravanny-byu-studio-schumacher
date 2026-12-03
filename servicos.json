@@ -1,0 +1,39 @@
+{
+  "barbearia": {
+    "nome": "Studio Schumacher",
+    "whatsapp": "5511999999999",
+    "pinAdmin": "1234",
+    "horarioAbertura": 9,
+    "horarioFechamento": 19
+  },
+  "servicos": [
+    {
+      "id": "corte",
+      "nome": "Corte Masculino",
+      "descricao": "Corte na tesoura ou máquina com acabamento navalhado e finalização.",
+      "duracao": "45 min",
+      "preco": 45
+    },
+    {
+      "id": "barba",
+      "nome": "Barba Terapia",
+      "descricao": "Alinhamento com toalha quente, óleos essenciais e navalha.",
+      "duracao": "30 min",
+      "preco": 35
+    },
+    {
+      "id": "combo",
+      "nome": "Combo Studio SS",
+      "descricao": "Corte masculino completo + barba terapia com toalha quente.",
+      "duracao": "1h 15min",
+      "preco": 70
+    },
+    {
+      "id": "acabamento",
+      "nome": "Acabamento & Sobrancelha",
+      "descricao": "Pezinho na navalha e alinhamento natural das sobrancelhas.",
+      "duracao": "20 min",
+      "preco": 25
+    }
+  ]
+}
